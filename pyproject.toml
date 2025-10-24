@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docmark-analyzer"
+version = "0.1.0"
+description = "Extract tracked changes and comments from DOCX files and generate analytical reports."
+authors = [{ name = "DocMark Team" }]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "lxml>=4.9,<6.0",
+    "tabulate>=0.9,<1.0",
+    "openai>=1.3,<2.0",
+    "python-dotenv>=1.0,<2.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "mypy>=1.4"
+]
+
+[project.scripts]
+docmark-analyze = "docmark_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["docmark_analyzer", "docmark_analyzer.*"]
